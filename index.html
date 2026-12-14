@@ -91,6 +91,9 @@ header.solid{background:var(--bg)}
 #lb .x{top:max(18px,env(safe-area-inset-top));right:22px}#lb .p{left:18px;top:50%}#lb .n{right:18px;top:50%}
 @media (max-width:720px){:root{--s:1}header{padding:16px 18px}.dock{left:18px}#lb .box{width:100%}}
 #gallery{padding-bottom:calc(80px*var(--s))}
+.more{position:fixed;left:50%;bottom:calc(22px*var(--s) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;padding:0;border:0;background:none;color:var(--mute);line-height:0;cursor:pointer}
+.more:hover{color:var(--ink)}
+.more svg{width:calc(18px*var(--s));height:calc(18px*var(--s));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -102,6 +105,7 @@ header.solid{background:var(--bg)}
 <main>
   <section class="page" id="photography" aria-label="Photography">
     <div id="stagePh"><div id="ring"></div></div>
+    <button class="more" type="button" aria-label="Scroll to the gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="dock"><div class="socials">
       <a href="https://www.instagram.com/jespcr.png/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"/></svg></a>
       <a href="https://www.youtube.com/@jespyfilms/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></a>
@@ -259,6 +263,7 @@ function onScroll(){
   stage.style.opacity=1-k;ring.style.display=k>=1?"none":"";
   stage.style.transform=reduce?"":"scale("+(1-k*.15)+")";
   head.classList.toggle("solid",p>=1);
+  var a=page.querySelector(".more");a.style.opacity=Math.max(0,1-p*5);a.style.visibility=p<.2?"":"hidden";
   /* each photo fades in and drifts closer as it enters the screen */
   [].forEach.call(gal.children,function(b){
     var v=reduce?1:ease((H-(top-st+b.offsetTop))/(H*.55));
@@ -268,6 +273,7 @@ function onScroll(){
 }
 function ease(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 addEventListener("resize",onScroll);
+page.querySelector(".more").onclick=function(){page.scrollTo({top:gal.offsetTop,behavior:reduce?"auto":"smooth"})};
 page.addEventListener("scroll",onScroll,{passive:true});addEventListener("hashchange",onScroll);
 /* sharp YouTube thumbnails, with a fallback for videos without an HD one */
 function sharp(im,id){var u="https://img.youtube.com/vi/"+id+"/";im.onload=function(){if(im.naturalWidth<=120){im.onload=null;im.src=u+"hqdefault.jpg"}};im.onerror=function(){im.onerror=null;im.src=u+"hqdefault.jpg"};im.src=u+"maxresdefault.jpg"}
