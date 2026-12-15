@@ -326,7 +326,7 @@ route();onScroll();
    Touch: tap or pinch to zoom, drag to look around. */
 var Z=1,tx=0,ty=0,tZ=1,ttx=0,tty=0,pts=new Map(),moved=0,run=false;
 function target(n,x,y,hover){
-  var L=lim();n=Math.max(1,Math.min(4,n));
+  n=Math.max(1,Math.min(4,n));
   var l=box.getBoundingClientRect(),w=l.width,h=l.height,cx=x-(l.left+l.width/2),cy=y-(l.top+l.height/2);
   if(hover){ttx=-cx/(w/2)*w*(n-1)/2;tty=-cy/(h/2)*h*(n-1)/2}
   else{ttx=cx-(cx-ttx)*n/tZ;tty=cy-(cy-tty)*n/tZ}
